@@ -1,0 +1,205 @@
+{
+  "dataset": {
+    "source": "Synthetic (based on UCI Online Shoppers Purchasing Intention)",
+    "reference_url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "kaggle_url": "https://www.kaggle.com/datasets/imakash3011/online-shoppers-purchasing-intention-dataset",
+    "rows": 12000,
+    "features": [
+      "age",
+      "browsing_time",
+      "purchase_count",
+      "purchase_history",
+      "device_score",
+      "location_score",
+      "avg_spend",
+      "engagement_score",
+      "customer_value",
+      "recency_score"
+    ],
+    "target": "purchased",
+    "buyers": 6157,
+    "non_buyers": 5843
+  },
+  "tests": [
+    {
+      "test": "correlation_matrix",
+      "method": "Pearson",
+      "results": {
+        "age": 0.0013,
+        "browsing_time": 0.2,
+        "purchase_count": 0.1478,
+        "purchase_history": 0.2524,
+        "device_score": 0.0107,
+        "location_score": 0.0049,
+        "avg_spend": 0.3046,
+        "engagement_score": 0.241,
+        "customer_value": 0.2927,
+        "recency_score": 0.2809
+      }
+    },
+    {
+      "test": "random_forest_importance",
+      "method": "Gini Importance (100 trees)",
+      "model_accuracy": 0.6375,
+      "results": {
+        "age": 0.124,
+        "browsing_time": 0.1418,
+        "purchase_count": 0.0388,
+        "purchase_history": 0.113,
+        "device_score": 0.0259,
+        "location_score": 0.0393,
+        "avg_spend": 0.1516,
+        "engagement_score": 0.1057,
+        "customer_value": 0.1314,
+        "recency_score": 0.1285
+      }
+    },
+    {
+      "test": "permutation_importance",
+      "method": "Shuffle + measure accuracy drop (10 repeats)",
+      "results": {
+        "age": 0.004,
+        "browsing_time": 0.0078,
+        "purchase_count": -0.0003,
+        "purchase_history": 0.0045,
+        "device_score": 0.0025,
+        "location_score": 0.0002,
+        "avg_spend": 0.0295,
+        "engagement_score": 0.0105,
+        "customer_value": 0.0044,
+        "recency_score": 0.0015
+      },
+      "detailed_results": {
+        "age": {
+          "mean_drop": 0.004,
+          "std": 0.0035
+        },
+        "browsing_time": {
+          "mean_drop": 0.0078,
+          "std": 0.0065
+        },
+        "purchase_count": {
+          "mean_drop": -0.0003,
+          "std": 0.0033
+        },
+        "purchase_history": {
+          "mean_drop": 0.0045,
+          "std": 0.0036
+        },
+        "device_score": {
+          "mean_drop": 0.0025,
+          "std": 0.004
+        },
+        "location_score": {
+          "mean_drop": 0.0002,
+          "std": 0.0031
+        },
+        "avg_spend": {
+          "mean_drop": 0.0295,
+          "std": 0.0062
+        },
+        "engagement_score": {
+          "mean_drop": 0.0105,
+          "std": 0.0047
+        },
+        "customer_value": {
+          "mean_drop": 0.0044,
+          "std": 0.0054
+        },
+        "recency_score": {
+          "mean_drop": 0.0015,
+          "std": 0.0043
+        }
+      }
+    },
+    {
+      "test": "anova_f_test",
+      "method": "ANOVA F-test (sklearn.feature_selection.f_classif)",
+      "significant_features": [
+        "browsing_time",
+        "purchase_count",
+        "purchase_history",
+        "avg_spend",
+        "engagement_score",
+        "customer_value",
+        "recency_score"
+      ],
+      "results": {
+        "age": 0.02,
+        "browsing_time": 500.02,
+        "purchase_count": 267.94,
+        "purchase_history": 816.56,
+        "device_score": 1.38,
+        "location_score": 0.28,
+        "avg_spend": 1227.17,
+        "engagement_score": 739.72,
+        "customer_value": 1124.16,
+        "recency_score": 1027.92
+      },
+      "detailed_results": {
+        "age": {
+          "f_score": 0.02,
+          "p_value": 0.887332,
+          "significant": false
+        },
+        "browsing_time": {
+          "f_score": 500.02,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "purchase_count": {
+          "f_score": 267.94,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "purchase_history": {
+          "f_score": 816.56,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "device_score": {
+          "f_score": 1.38,
+          "p_value": 0.240763,
+          "significant": false
+        },
+        "location_score": {
+          "f_score": 0.28,
+          "p_value": 0.594797,
+          "significant": false
+        },
+        "avg_spend": {
+          "f_score": 1227.17,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "engagement_score": {
+          "f_score": 739.72,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "customer_value": {
+          "f_score": 1124.16,
+          "p_value": 0.0,
+          "significant": true
+        },
+        "recency_score": {
+          "f_score": 1027.92,
+          "p_value": 0.0,
+          "significant": true
+        }
+      }
+    }
+  ],
+  "final_ranking": {
+    "avg_spend": 40,
+    "customer_value": 32,
+    "browsing_time": 27,
+    "purchase_history": 26,
+    "recency_score": 26,
+    "engagement_score": 25,
+    "age": 13,
+    "purchase_count": 12,
+    "device_score": 11,
+    "location_score": 8
+  }
+}

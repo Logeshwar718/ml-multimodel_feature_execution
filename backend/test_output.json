@@ -1,0 +1,512 @@
+﻿{
+    "models_executed":  [
+                            "purchase_model",
+                            "recommendation_model",
+                            "segmentation_model",
+                            "fraud_model"
+                        ],
+    "results":  {
+                    "purchase_model":  {
+                                           "purchase_probability":  0.9311,
+                                           "will_buy":  true,
+                                           "confidence":  "high",
+                                           "model_accuracy":  0.6629,
+                                           "model_type":  "LogisticRegression (scikit-learn)",
+                                           "features_used":  [
+                                                                 "age",
+                                                                 "engagement_score",
+                                                                 "customer_value"
+                                                             ],
+                                           "factors":  {
+                                                           "age":  35.0,
+                                                           "engagement_score":  100.0,
+                                                           "customer_value":  100.54
+                                                       }
+                                       },
+                    "recommendation_model":  {
+                                                 "recommended_products":  [
+                                                                              "Wireless Earbuds",
+                                                                              "Smartwatch",
+                                                                              "Laptop Stand",
+                                                                              "Phone Case"
+                                                                          ],
+                                                 "scored_recommendations":  [
+                                                                                {
+                                                                                    "product":  "Wireless Earbuds",
+                                                                                    "score":  1.0
+                                                                                },
+                                                                                {
+                                                                                    "product":  "Smartwatch",
+                                                                                    "score":  0.92
+                                                                                },
+                                                                                {
+                                                                                    "product":  "Laptop Stand",
+                                                                                    "score":  0.84
+                                                                                }
+                                                                            ],
+                                                 "user_tier":  "tech",
+                                                 "tier_confidence":  1.0,
+                                                 "recommendation_count":  4,
+                                                 "model_accuracy":  0.9825,
+                                                 "model_type":  "KNeighborsClassifier (k=7, scikit-learn)",
+                                                 "features_used":  [
+                                                                       "avg_spend",
+                                                                       "engagement_score",
+                                                                       "recency_score"
+                                                                   ]
+                                             },
+                    "segmentation_model":  {
+                                               "customer_segment":  "Premium Champion",
+                                               "segment_color":  "#FFD700",
+                                               "segment_description":  "High-value, highly engaged customer",
+                                               "cluster_id":  4,
+                                               "distance_to_center":  1.917,
+                                               "composite_score":  100.54,
+                                               "percentile":  72,
+                                               "all_segments":  [
+                                                                    "Premium Champion",
+                                                                    "Growth Potential",
+                                                                    "Regular Loyal",
+                                                                    "Budget Conscious",
+                                                                    "At Risk"
+                                                                ],
+                                               "segment_distances":  {
+                                                                         "Premium Champion":  1.917,
+                                                                         "Growth Potential":  3.908,
+                                                                         "Regular Loyal":  3.59,
+                                                                         "Budget Conscious":  3.689,
+                                                                         "At Risk":  5.566
+                                                                     },
+                                               "model_type":  "KMeans Clustering (k=5, scikit-learn)",
+                                               "features_used":  [
+                                                                     "age",
+                                                                     "avg_spend",
+                                                                     "customer_value",
+                                                                     "location_score"
+                                                                 ]
+                                           },
+                    "fraud_model":  {
+                                        "fraud_risk_score":  0.8905,
+                                        "is_anomaly":  true,
+                                        "risk_level":  "Critical",
+                                        "raw_anomaly_score":  -0.0733,
+                                        "risk_signals":  {
+                                                             "velocity_anomaly":  0.24,
+                                                             "spend_anomaly":  0.479,
+                                                             "device_risk":  0.0,
+                                                             "engagement_risk":  0
+                                                         },
+                                        "recommended_action":  "Block transaction",
+                                        "model_type":  "IsolationForest (scikit-learn)",
+                                        "features_used":  [
+                                                              "purchase_count",
+                                                              "engagement_score",
+                                                              "avg_spend",
+                                                              "device_score"
+                                                          ]
+                                    }
+                },
+    "metrics":  {
+                    "total_features_requested":  11,
+                    "total_features_executed":  11,
+                    "features_from_cache":  11,
+                    "features_computed_fresh":  0,
+                    "parallel_waves":  4,
+                    "max_parallel_tasks":  6,
+                    "total_execution_time_ms":  330.65,
+                    "cache_hit_rate":  50.0,
+                    "model_inference_time_ms":  251.98
+                },
+    "execution_timeline":  [
+                               {
+                                   "feature":  "age",
+                                   "label":  "Age",
+                                   "start_ms":  0.0,
+                                   "end_ms":  0.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  0,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "browsing_time",
+                                   "label":  "Browsing Time",
+                                   "start_ms":  0.0,
+                                   "end_ms":  0.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  0,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "purchase_count",
+                                   "label":  "Purchase Count",
+                                   "start_ms":  0.0,
+                                   "end_ms":  0.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  0,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "location_score",
+                                   "label":  "Location Score",
+                                   "start_ms":  0.0,
+                                   "end_ms":  0.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  0,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "device_type",
+                                   "label":  "Device Type",
+                                   "start_ms":  0.0,
+                                   "end_ms":  0.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  0,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "purchase_history",
+                                   "label":  "Purchase History",
+                                   "start_ms":  0.0,
+                                   "end_ms":  0.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  0,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "avg_spend",
+                                   "label":  "Avg Spend",
+                                   "start_ms":  1.0,
+                                   "end_ms":  1.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  1,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "engagement_score",
+                                   "label":  "Engagement Score",
+                                   "start_ms":  1.0,
+                                   "end_ms":  1.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  1,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "customer_value",
+                                   "label":  "Customer Value",
+                                   "start_ms":  2.0,
+                                   "end_ms":  2.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  2,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "recency_score",
+                                   "label":  "Recency Score",
+                                   "start_ms":  2.0,
+                                   "end_ms":  2.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  2,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               },
+                               {
+                                   "feature":  "purchase_probability_feature",
+                                   "label":  "Purchase Probability Feature",
+                                   "start_ms":  3.0,
+                                   "end_ms":  3.0,
+                                   "duration_ms":  0.0,
+                                   "wave":  3,
+                                   "from_cache":  true,
+                                   "status":  "cached"
+                               }
+                           ],
+    "graph_data":  {
+                       "nodes":  [
+                                     {
+                                         "id":  "age",
+                                         "label":  "Age",
+                                         "category":  "raw",
+                                         "description":  "User age from input",
+                                         "level":  0,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "35.0"
+                                     },
+                                     {
+                                         "id":  "browsing_time",
+                                         "label":  "Browsing Time",
+                                         "category":  "raw",
+                                         "description":  "Session browsing time in minutes",
+                                         "level":  0,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "25.5"
+                                     },
+                                     {
+                                         "id":  "purchase_count",
+                                         "label":  "Purchase Count",
+                                         "category":  "raw",
+                                         "description":  "Number of past purchases",
+                                         "level":  0,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "12.0"
+                                     },
+                                     {
+                                         "id":  "purchase_history",
+                                         "label":  "Purchase History",
+                                         "category":  "raw",
+                                         "description":  "Total historical purchase amount",
+                                         "level":  0,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "1250.75"
+                                     },
+                                     {
+                                         "id":  "device_type",
+                                         "label":  "Device Type",
+                                         "category":  "raw",
+                                         "description":  "Device type (mobile=1, desktop=0)",
+                                         "level":  0,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "1.0"
+                                     },
+                                     {
+                                         "id":  "location_score",
+                                         "label":  "Location Score",
+                                         "category":  "raw",
+                                         "description":  "Location tier score",
+                                         "level":  0,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "1.0"
+                                     },
+                                     {
+                                         "id":  "avg_spend",
+                                         "label":  "Avg Spend",
+                                         "category":  "derived",
+                                         "description":  "Average spend per purchase",
+                                         "level":  1,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "104.22916666666667"
+                                     },
+                                     {
+                                         "id":  "engagement_score",
+                                         "label":  "Engagement Score",
+                                         "category":  "derived",
+                                         "description":  "User engagement score (0-100)",
+                                         "level":  1,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "100.0"
+                                     },
+                                     {
+                                         "id":  "customer_value",
+                                         "label":  "Customer Value",
+                                         "category":  "derived",
+                                         "description":  "Overall customer value metric",
+                                         "level":  2,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "100.54"
+                                     },
+                                     {
+                                         "id":  "purchase_probability_feature",
+                                         "label":  "Purchase Probability Feature",
+                                         "category":  "derived",
+                                         "description":  "Raw purchase probability signal",
+                                         "level":  3,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "91.27"
+                                     },
+                                     {
+                                         "id":  "recency_score",
+                                         "label":  "Recency Score",
+                                         "category":  "derived",
+                                         "description":  "User recency and activity score",
+                                         "level":  2,
+                                         "execution_time_ms":  0.0,
+                                         "from_cache":  true,
+                                         "value":  "100.0"
+                                     }
+                                 ],
+                       "edges":  [
+                                     {
+                                         "source":  "age",
+                                         "target":  "purchase_probability_feature",
+                                         "label":  "age â purchase_probability_feature"
+                                     },
+                                     {
+                                         "source":  "browsing_time",
+                                         "target":  "engagement_score",
+                                         "label":  "browsing_time â engagement_score"
+                                     },
+                                     {
+                                         "source":  "purchase_count",
+                                         "target":  "avg_spend",
+                                         "label":  "purchase_count â avg_spend"
+                                     },
+                                     {
+                                         "source":  "purchase_count",
+                                         "target":  "customer_value",
+                                         "label":  "purchase_count â customer_value"
+                                     },
+                                     {
+                                         "source":  "purchase_count",
+                                         "target":  "recency_score",
+                                         "label":  "purchase_count â recency_score"
+                                     },
+                                     {
+                                         "source":  "purchase_history",
+                                         "target":  "avg_spend",
+                                         "label":  "purchase_history â avg_spend"
+                                     },
+                                     {
+                                         "source":  "device_type",
+                                         "target":  "engagement_score",
+                                         "label":  "device_type â engagement_score"
+                                     },
+                                     {
+                                         "source":  "location_score",
+                                         "target":  "customer_value",
+                                         "label":  "location_score â customer_value"
+                                     },
+                                     {
+                                         "source":  "avg_spend",
+                                         "target":  "customer_value",
+                                         "label":  "avg_spend â customer_value"
+                                     },
+                                     {
+                                         "source":  "engagement_score",
+                                         "target":  "purchase_probability_feature",
+                                         "label":  "engagement_score â purchase_probability_feature"
+                                     },
+                                     {
+                                         "source":  "engagement_score",
+                                         "target":  "recency_score",
+                                         "label":  "engagement_score â recency_score"
+                                     },
+                                     {
+                                         "source":  "customer_value",
+                                         "target":  "purchase_probability_feature",
+                                         "label":  "customer_value â purchase_probability_feature"
+                                     }
+                                 ],
+                       "parallel_groups":  [
+                                               [
+                                                   "age",
+                                                   "browsing_time",
+                                                   "device_type",
+                                                   "location_score",
+                                                   "purchase_count",
+                                                   "purchase_history"
+                                               ],
+                                               [
+                                                   "avg_spend",
+                                                   "engagement_score"
+                                               ],
+                                               [
+                                                   "customer_value",
+                                                   "recency_score"
+                                               ],
+                                               [
+                                                   "purchase_probability_feature"
+                                               ]
+                                           ],
+                       "total_levels":  4
+                   },
+    "errors":  [
+
+               ],
+    "feature_values":  {
+                           "age":  {
+                                       "value":  35.0,
+                                       "execution_time_ms":  0.0,
+                                       "from_cache":  true,
+                                       "wave":  0,
+                                       "error":  null
+                                   },
+                           "browsing_time":  {
+                                                 "value":  25.5,
+                                                 "execution_time_ms":  0.0,
+                                                 "from_cache":  true,
+                                                 "wave":  0,
+                                                 "error":  null
+                                             },
+                           "purchase_count":  {
+                                                  "value":  12.0,
+                                                  "execution_time_ms":  0.0,
+                                                  "from_cache":  true,
+                                                  "wave":  0,
+                                                  "error":  null
+                                              },
+                           "location_score":  {
+                                                  "value":  1.0,
+                                                  "execution_time_ms":  0.0,
+                                                  "from_cache":  true,
+                                                  "wave":  0,
+                                                  "error":  null
+                                              },
+                           "device_type":  {
+                                               "value":  1.0,
+                                               "execution_time_ms":  0.0,
+                                               "from_cache":  true,
+                                               "wave":  0,
+                                               "error":  null
+                                           },
+                           "purchase_history":  {
+                                                    "value":  1250.75,
+                                                    "execution_time_ms":  0.0,
+                                                    "from_cache":  true,
+                                                    "wave":  0,
+                                                    "error":  null
+                                                },
+                           "avg_spend":  {
+                                             "value":  104.22916666666667,
+                                             "execution_time_ms":  0.0,
+                                             "from_cache":  true,
+                                             "wave":  1,
+                                             "error":  null
+                                         },
+                           "engagement_score":  {
+                                                    "value":  100.0,
+                                                    "execution_time_ms":  0.0,
+                                                    "from_cache":  true,
+                                                    "wave":  1,
+                                                    "error":  null
+                                                },
+                           "customer_value":  {
+                                                  "value":  100.54,
+                                                  "execution_time_ms":  0.0,
+                                                  "from_cache":  true,
+                                                  "wave":  2,
+                                                  "error":  null
+                                              },
+                           "recency_score":  {
+                                                 "value":  100.0,
+                                                 "execution_time_ms":  0.0,
+                                                 "from_cache":  true,
+                                                 "wave":  2,
+                                                 "error":  null
+                                             },
+                           "purchase_probability_feature":  {
+                                                                "value":  91.27,
+                                                                "execution_time_ms":  0.0,
+                                                                "from_cache":  true,
+                                                                "wave":  3,
+                                                                "error":  null
+                                                            }
+                       }
+}

@@ -1,0 +1,55 @@
+╔══════════════════════════════════════════════════════════╗
+║   MODEL PERFORMANCE & CONFUSION MATRIX VERIFICATION     ║
+╚══════════════════════════════════════════════════════════╝
+
+Loaded 12000 samples with 3 features: ['age', 'engagement_score', 'customer_value']
+
+Evaluating: Logistic Regression (Production)...
+  Accuracy:  0.6629
+  Precision: 0.6755
+  Recall:    0.6739
+  F1-Score:  0.6747
+
+  Confusion Matrix:
+                Predicted
+               No Buy     Buy       
+Actual No Buy | 752        403        |
+       Buy    | 406        839        |
+---------------------------------------------
+
+Evaluating: Random Forest...
+  Accuracy:  0.6212
+  Precision: 0.6386
+  Recall:    0.6217
+  F1-Score:  0.6300
+
+  Confusion Matrix:
+                Predicted
+               No Buy     Buy       
+Actual No Buy | 717        438        |
+       Buy    | 471        774        |
+---------------------------------------------
+
+Evaluating: Gradient Boosting...
+  Accuracy:  0.6650
+  Precision: 0.6794
+  Recall:    0.6707
+  F1-Score:  0.6750
+
+  Confusion Matrix:
+                Predicted
+               No Buy     Buy       
+Actual No Buy | 761        394        |
+       Buy    | 410        835        |
+---------------------------------------------
+
+============================================================
+SUMMARY COMPARISON
+============================================================
+Model Name                          | Accuracy   | F1-Score  
+------------------------------------------------------------
+Gradient Boosting                   | 0.6650     | 0.6750     ⭐ MOST ACCURATE
+Logistic Regression (Production)    | 0.6629     | 0.6747     
+Random Forest                       | 0.6212     | 0.6300     
+
+✅ Verification complete. Report saved to C:\Users\loges\OneDrive\Documents\Projects\dynamic-feature-execution-engine - Copy\backend\verification\verification_report.txt
